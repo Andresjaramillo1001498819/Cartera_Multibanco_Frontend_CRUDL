@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bancos | Cartera Multibanco</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar"><h1>Bancos</h1><p>CRUDL completo consumiendo /bancos</p></header>
+  <nav class="navbar">
+    <a href="index.html">Dashboard</a><a href="usuarios.html">Usuarios</a><a href="bancos.html">Bancos</a><a href="carteras.html">Carteras</a><a href="cuentas.html">Cuentas</a><a href="transferencias.html">Transferencias</a>
+  </nav>
+  <main class="container grid-2">
+    <section class="card">
+      <h2 id="formTitle">Crear banco</h2>
+      <form id="formBanco">
+        <div class="form-group"><label>ID</label><input id="id" placeholder="Automático al crear" disabled /></div>
+        <div class="form-group"><label>Nombre</label><input id="nombre" required placeholder="Ej: Banco Demo" /></div>
+        <div class="actions">
+          <button type="submit" id="btnGuardar">Guardar</button>
+          <button type="button" id="btnCancelar" class="secondary hidden">Cancelar edición</button>
+        </div>
+      </form>
+      <div id="mensajeForm" class="message hidden"></div>
+    </section>
+    <section class="card">
+      <h2>Consultar bancos</h2>
+      <div class="actions">
+        <input id="buscarId" placeholder="ID del banco" />
+        <button id="btnBuscar">Buscar</button>
+        <button id="btnListar" class="secondary">Listar todos</button>
+      </div>
+      <div id="mensajeTabla" class="message hidden"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla"><tr><td colspan="3" class="center muted">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/api.js"></script><script src="assets/js/utils.js"></script><script src="assets/js/bancos.js"></script>
+</body>
+</html>

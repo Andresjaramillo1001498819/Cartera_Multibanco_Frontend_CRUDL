@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartera Multibanco | Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Cartera Multibanco</h1>
+      <p>Frontend independiente consumiendo APIs del backend</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <h2>Panel principal</h2>
+      <p>Selecciona un módulo para administrar la información del sistema.</p>
+      <div class="status-line">
+        <span>Backend esperado:</span>
+        <strong id="apiBaseLabel"></strong>
+      </div>
+      <button id="btnPing" class="btn secondary">Probar conexión con backend</button>
+      <div id="mensaje" class="message hidden"></div>
+    </section>
+
+    <section class="dashboard-grid">
+      <a class="module-card" href="usuarios.html">
+        <span class="module-icon">👤</span>
+        <h3>Usuarios</h3>
+        <p>CRUDL completo con JPA: crear, listar, buscar, editar y eliminar.</p>
+      </a>
+
+      <a class="module-card" href="bancos.html">
+        <span class="module-icon">🏦</span>
+        <h3>Bancos</h3>
+        <p>CRUDL completo con JPA usando el endpoint de bancos.</p>
+      </a>
+
+      <a class="module-card" href="carteras.html">
+        <span class="module-icon">💼</span>
+        <h3>Carteras</h3>
+        <p>Administración de carteras por cédula usando SQL/JDBC.</p>
+      </a>
+
+      <a class="module-card" href="cuentas.html">
+        <span class="module-icon">💳</span>
+        <h3>Cuentas bancarias</h3>
+        <p>Crear, consultar por cédula, actualizar saldo y eliminar cuentas.</p>
+      </a>
+
+      <a class="module-card" href="transferencias.html">
+        <span class="module-icon">🔁</span>
+        <h3>Transferencias</h3>
+        <p>Transferencias entre cuentas bancarias usando SQL/JDBC.</p>
+      </a>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script>
+    document.getElementById('apiBaseLabel').textContent = API_BASE_URL;
+    document.getElementById('btnPing').addEventListener('click', async () => {
+      const msg = document.getElementById('mensaje');
+      try {
+        await apiGet('/usuarios');
+        showMessage(msg, 'Conexión correcta con el backend.', 'success');
+      } catch (error) {
+        showMessage(msg, 'No se pudo conectar. Revisa backend encendido y CORS.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
