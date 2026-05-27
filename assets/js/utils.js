@@ -1,3 +1,9 @@
+(() => {
+    const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true' && !window.location.href.includes('login.html')) {
+        window.location.href = 'login.html';
+    }
+})();
 function showMessage(element, text, type = 'success') {
   element.textContent = text;
   element.className = `message ${type}`;
